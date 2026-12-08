@@ -1,7 +1,8 @@
 ---
 title: Critical Infrastructure Risk Assessment
-summary: Researched, co-wrote, and presented a risk assessment of the Limerick Generating Station using the RAMCAP framework.
+summary: Rated four risks to the Limerick Generating Station with RAMCAP and built the accept, mitigate, and transfer treatment plans.
 tools: [RAMCAP, Risk Analysis, Team Project]
-when: Penn State Berks
+when: Spring 2026
 order: 2
+link: /writing/limerick-ramcap/
 ---

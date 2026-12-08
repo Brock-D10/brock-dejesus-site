@@ -3,18 +3,12 @@ title: "Ranking the Risks at a Nuclear Plant with RAMCAP"
 summary: A team risk assessment of the Limerick Generating Station, using the RAMCAP framework to score four threats and decide which to accept, mitigate, or transfer.
 date: 2026-12-08
 tags: [Risk Assessment, Critical Infrastructure, RAMCAP]
-draft: true
+draft: false
 ---
-
-<!--
-  DRAFT. Two things to check before publishing:
-  1. "Who did the work": tell me what you personally worked on.
-  2. When the project was done (semester and course), for the intro.
--->
 
 The **Limerick Generating Station** sits on the Schuylkill River in Pottstown, Pennsylvania. It can produce 2,317 megawatts, enough for more than 2 million homes, and about 250,000 people live within 10 miles of it.
 
-For a team project, five of us ran a full risk assessment of the plant using **RAMCAP**, a framework built for exactly this kind of critical infrastructure. Our job was to find the biggest risks, score them, and recommend what the plant should do about each one.
+In spring 2026, five of us ran a full risk assessment of the plant using **RAMCAP**, a framework built for exactly this kind of critical infrastructure. Our job was to find the biggest risks, score them, and recommend what the plant should do about each one.
 
 ## Why risk management matters here
 
@@ -87,12 +81,10 @@ The decision column is where the analysis becomes a plan. There are three ways t
 
 **Flooding: transfer.** It's extremely hard to fully control the risk of the Schuylkill flooding, so we recommended more natural disaster insurance. Transfer doesn't make a flood less likely, and the plant could still lose time to repairs, but it keeps a disaster from also becoming a financial crisis.
 
-## Who did the work
+## My part
 
-<!-- CHECK: Tell me what you personally worked on, and I'll write this section. -->
+I owned the second half of the presentation: **risk analysis and management**. That meant rating each risk's threat and vulnerability, deciding whether to accept, mitigate, or transfer it, explaining those three strategies, and building the treatment plans: accepting equipment failure, the grid failure and insider sabotage mitigation plans with their cost figures, and transferring the flood risk through insurance.
 
 ## What I took away
-
-<!-- CHECK: My summary, built from the presentation. Make sure it matches what you'd actually say. -->
 
 The biggest takeaway for me was how much of risk management is deciding what *not* to fix. Equipment failure scored higher than flooding, yet we accepted one and insured the other, because the right answer depends on what each option costs, not just on the score. I also noticed how directly cybersecurity applies outside of IT: least privilege, separation of duties, and monitoring were our strongest defenses against the top risk at a nuclear plant.
