@@ -1,6 +1,6 @@
 ---
 title: "Designing a Network for 120,000 People on 10 Acres"
-summary: How one teammate and I designed the network for a large outdoor sports venue, from Wi-Fi coverage and switching to streaming ten events at once, and the security choices behind it.
+summary: How a teammate and I designed the network for a large outdoor sports venue, from Wi-Fi coverage and switching to streaming ten events at once, and the security choices behind it.
 date: 2024-12-16
 period: Fall 2024
 tags: [Networking, Network Design, Wireless, Security]

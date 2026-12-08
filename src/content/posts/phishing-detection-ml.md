@@ -1,19 +1,15 @@
 ---
 title: "Teaching a Model to Spot Phishing Websites"
-summary: How my team built a machine learning model that catches 93% of phishing websites using only seven characteristics of a site, and what it would take to trust it in the real world.
+summary: How my team is building a machine learning model that catches 93% of phishing websites using only seven characteristics of a site, and what it would take to trust it in the real world.
 date: 2026-11-15
 period: Fall 2026
 tags: [Machine Learning, Python, Phishing, scikit-learn]
-draft: true
+draft: false
 ---
 
-<!--
-  DRAFT. Two things to confirm before publishing:
-  1. Semester: I assumed Fall 2026 (this semester). Correct it if not.
-  2. "What I took away": my wording. Make sure it sounds like you.
--->
+One visit to a phishing website can mean a stolen password, a drained bank account, or an attacker inside a company's email. There are far too many websites for anyone to check by hand, so in CYBER 362, my three-person team is building a machine learning model to do the first check automatically: **is this website phishing or legitimate?**
 
-One visit to a phishing website can mean a stolen password, a drained bank account, or an attacker inside a company's email. There are far too many websites for anyone to check by hand, so in CYBER 362, my three-person team built a machine learning model to do the first check automatically: **is this website phishing or legitimate?**
+The project is still ongoing. This post covers everything through our latest phase: cleaning the data, choosing features, and comparing six models.
 
 The catch: we had 37 website characteristics available, but the project only let us use **seven**. Picking the right seven turned out to be most of the work.
 
@@ -113,7 +109,5 @@ The project ran in phases, and contributions were split across the team. The par
 - **The feature revision and baseline model:** testing the two replacement features that raised accuracy from 86.5% to 91.0%, and building and tuning the baseline decision tree.
 
 ## What I took away
-
-<!-- CHECK: My wording, built from the project. Make sure it sounds like you. -->
 
 The model itself was the easy part. Most of the real work happened before training: catching missing values disguised as spaces, separating impossible values from merely unusual ones, and questioning our own feature choices when the evidence pointed elsewhere. Swapping two features improved validation accuracy about as much as switching from a single tree to gradient boosting did.
