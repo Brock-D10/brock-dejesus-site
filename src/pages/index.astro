@@ -5,7 +5,7 @@ import { getCollection } from 'astro:content';
 import { getPosts, postWhen } from '../lib/posts';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const posts = (await getPosts()).slice(0, 3);
+const posts = await getPosts();
 ---
 <Base>
   <section class="hero wrap">
