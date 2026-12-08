@@ -43,5 +43,8 @@ const { Content } = await render(post);
   .prose :global(th) { text-align: left; font-weight: 650; border-bottom: 2px solid var(--ink); padding: .5rem .75rem .5rem 0; }
   .prose :global(td) { border-bottom: 1px solid var(--contour); padding: .55rem .75rem .55rem 0; vertical-align: top; }
   .prose :global(td:first-child) { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--fairway); white-space: nowrap; }
+  @media (max-width: 40rem) {
+    .prose :global(table) { display: block; overflow-x: auto; font-size: .9rem; }
+  }
   .prose :global(img) { max-width: 100%; height: auto; border-radius: 6px; }
 </style>
