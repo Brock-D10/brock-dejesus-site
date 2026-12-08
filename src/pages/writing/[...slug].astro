@@ -39,5 +39,9 @@ const { Content } = await render(post);
   .prose :global(pre) { font-size: .9rem; line-height: 1.55; padding: 1rem 1.25rem; border-radius: 8px; overflow-x: auto; }
   .prose :global(pre code) { background: none; border: 0; padding: 0; }
   .prose :global(blockquote) { margin: 1.5rem 0; padding-left: 1.25rem; border-left: 3px solid var(--flag); color: var(--rough); }
+  .prose :global(table) { width: 100%; border-collapse: collapse; margin: 0 0 1.5rem; font-family: var(--display); font-size: 1rem; line-height: 1.45; }
+  .prose :global(th) { text-align: left; font-weight: 650; border-bottom: 2px solid var(--ink); padding: .5rem .75rem .5rem 0; }
+  .prose :global(td) { border-bottom: 1px solid var(--contour); padding: .55rem .75rem .55rem 0; vertical-align: top; }
+  .prose :global(td:first-child) { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--fairway); white-space: nowrap; }
   .prose :global(img) { max-width: 100%; height: auto; border-radius: 6px; }
 </style>
