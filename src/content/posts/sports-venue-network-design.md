@@ -1,19 +1,12 @@
 ---
 title: "Designing a Network for 120,000 People on 10 Acres"
-summary: How my team designed the network for a large outdoor sports venue, from Wi-Fi coverage and switching to streaming ten events at once, and the security choices behind it.
+summary: How one teammate and I designed the network for a large outdoor sports venue, from Wi-Fi coverage and switching to streaming ten events at once, and the security choices behind it.
 date: 2026-12-08
 tags: [Networking, Network Design, Wireless, Security]
-draft: true
+draft: false
 ---
 
-<!--
-  DRAFT. Two things to check before publishing:
-  1. "My part" section: tell me what you personally worked on, or delete that section.
-  2. "What I took away": my wording, built from the report. Confirm it sounds like you.
-  3. Teammates: the post says "a five-person team" without names. Tell me if you want to credit them.
--->
-
-For the final project in IST 220 (Networking and Telecommunications) in fall 2024, my five-person team wrote a full network design and implementation proposal for a fictional client: **Sports Games**, a nearly 60-year-old organization that runs a statewide sports event on a 10-acre site in Nebraska.
+For the final project in IST 220 (Networking and Telecommunications) in fall 2024, one teammate and I wrote a full network design and implementation proposal for a fictional client: **Sports Games**, a nearly 60-year-old organization that runs a statewide sports event on a 10-acre site in Nebraska.
 
 The brief sounded simple: give everyone on site a reliable connection, and stream **at least ten events at the same time**. The numbers made it hard. Attendance ranged from 30,000 people to **120,000** at their most recent track event, and the average person on site was 25 years old, which means a lot of phones, a lot of video, and very little patience for buffering.
 
@@ -81,12 +74,11 @@ Our implementation plan ran about **two months**, mapped out on a Gantt chart in
 
 We also called out the risks: costs running over budget, delivery delays pushing back the timeline, vendors being slow to help, and technical problems that come with installing dozens of devices across 10 acres.
 
-## My part
+## Who did the work
 
-<!-- CHECK: Tell me what you personally worked on (e.g. a section of the report, the hardware research, the coverage map, the security section), and I'll write this section. Or delete it. -->
+This was assigned as a group project, but one teammate and I completed the entire proposal together: the research, hardware selection, cost estimates, coverage map, network topology, security design, implementation plan, and the final report.
 
 ## What I took away
 
-<!-- CHECK: My summary of the tradeoffs in the report. Make sure it matches what you'd actually say. -->
 
 The biggest lesson was that network design is a series of tradeoffs. Fiber or Ethernet for internal links is speed against cost. A $7,700 switch is hard to justify until you consider what happens if the hub of the network fails during an event with 120,000 people. And every feature that makes a network easier to use for the public, like open Wi-Fi everywhere, has to be matched with something that keeps it safe.
