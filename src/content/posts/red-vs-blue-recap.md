@@ -3,7 +3,7 @@ title: "Red vs. Blue: How We Finished First in Service Uptime"
 summary: Eight hours defending Windows against Penn State's red team. My team placed 1st in service uptime and 3rd overall out of seven blue teams.
 date: 2026-12-08
 tags: [Blue Team, Windows, Active Directory, Competition]
-draft: true
+draft: false
 ---
 
 This fall I competed in Penn State's internal CCSO Red vs. Blue competition. Seven blue teams spent eight hours defending their own networks while Penn State's main red team attacked all of us at once. My team finished **first in service uptime** and **third overall**.
