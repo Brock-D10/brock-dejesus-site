@@ -24,9 +24,9 @@ The competition also had a second side to it: a **white team** playing the role 
 
 ## The first hour
 
-<!-- CHECK: I assumed these first steps. Replace with what you actually did first. -->
+<!-- CHECK: The specific commands and steps below are still my assumption. Swap in what your hardening scripts actually did. -->
 
-The first hour is where most of the outcome gets decided, because the red team often has a foothold before you do. On my Windows box, I started by figuring out who could log in:
+The first hour is where most of the outcome gets decided, because the red team often has a foothold before you do. We didn't improvise it: we walked in with a plan and hardening scripts we'd built ahead of time. On my Windows box, that meant starting with who could log in:
 
 ```powershell
 Get-LocalUser | Select-Object Name, Enabled, LastLogon
@@ -62,15 +62,22 @@ Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = 4625 } -MaxEvents 20
 
 ## How we kept services up
 
-<!-- CHECK: My guess at why your uptime was best. Replace with your own explanation. -->
+Our uptime came down to one thing: **preparation**. Most of what decided the day happened before the competition started.
 
-Looking back, I think our uptime came from treating availability as the priority, not an afterthought. It's tempting in a competition like this to lock everything down as hard as possible, but a service the scoring engine can't reach counts the same as a service the red team took down. We hardened around WinRM and SMB instead of shutting them off, and when something did go down, getting it back up came before hunting for whoever broke it.
+**We did our homework on the red team.** Our OSINT on the red team gave us a good picture of what they were likely to try against us. Instead of reacting to every attack as a surprise, we already knew a lot of what was coming and where to look.
+
+**We had hardening scripts ready.** We built them before the competition, so locking down our machines took minutes instead of the first few hours of the day. That's time the red team didn't get to work with.
+
+**We had a plan for keeping services up.** Everyone knew which services they owned and what had to stay running. When something needed attention, we weren't debating what to do next.
+
+**We took physical security seriously.** Red vs. Blue isn't only about the network. We kept tight control of our room and our machines, so the red team couldn't use physical access as an easy way in.
+
+Put together, that preparation let us harden WinRM, SMB, and Active Directory without breaking them. A service the scoring engine can't reach counts the same as one the red team took down, so keeping things running mattered as much as keeping attackers out.
 
 ## What I'd do differently
 
-<!-- CHECK: Placeholder lessons. Replace with what you'd actually change. -->
+<!-- CHECK: Placeholder lesson. Replace with what you'd actually change, or add more. -->
 
-- **Prepare scripts before the day.** Having account audits and service checks ready as scripts would have saved time in the first hour.
-- **Prepare for the executive briefings.** Explaining an incident to leadership in plain language is a separate skill, and it's worth practicing as much as the technical side.
+- **Prepare for the executive briefings as much as the technical side.** We prepared hard for the attacks. Explaining an incident to leadership in plain language is a separate skill, and next time I'd practice it just as deliberately.
 
-Third overall out of seven, and first in keeping services alive, was a result I'm proud of. I'm looking forward to the next one.
+Third overall out of seven, and first in keeping services alive, was a result I'm proud of. The biggest lesson I took away is that a good defense starts well before the attack does.
