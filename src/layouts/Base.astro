@@ -1,0 +1,86 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title,
+  description = 'Brock DeJesus, cybersecurity student at Penn State Berks. Projects, write-ups, and resume.',
+} = Astro.props;
+const fullTitle = title ? `${title} | Brock DeJesus` : 'Brock DeJesus';
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/#work', label: 'Projects' },
+  { href: '/writing/', label: 'Writing' },
+  { href: '/resume.pdf', label: 'Resume' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="wrap bar">
+        <a href="/" class="mark" aria-label="Brock DeJesus, home">
+          <svg viewBox="0 0 24 32" width="18" height="24" aria-hidden="true">
+            <line x1="4" y1="2" x2="4" y2="31" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M5 3 L21 8 L5 13 Z" fill="var(--flag)" />
+          </svg>
+          <span>Brock DeJesus</span>
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            {nav.map((n) => (
+              <li>
+                <a href={n.href} aria-current={path.startsWith(n.href) && n.href !== '/#work' ? 'page' : undefined}>{n.label}</a>
+              </li>
+            ))}
+            <li><a href="https://github.com/Brock-D10">GitHub</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap foot">
+        <p>Open to co-op and internship roles. Open to relocation.</p>
+        <ul>
+          <li><a href="mailto:dejesusbrock4@gmail.com">dejesusbrock4@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/brock-dejesus-60049439a/">LinkedIn</a></li>
+          <li><a href="https://github.com/Brock-D10">GitHub</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-head { border-bottom: 1px solid var(--contour); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; flex-wrap: wrap; }
+  .mark { display: inline-flex; align-items: center; gap: .55rem; color: var(--ink); text-decoration: none; font-weight: 700; letter-spacing: -0.01em; }
+  .mark svg { color: var(--fairway); }
+  nav ul { display: flex; gap: clamp(.9rem, 3vw, 1.75rem); list-style: none; margin: 0; padding: 0; }
+  nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
+  nav a:hover, nav a[aria-current='page'] { color: var(--fairway); text-decoration: underline; }
+
+  .site-foot { margin-top: 6rem; background: var(--fairway); color: var(--paper); }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; padding-block: 2.5rem; }
+  .foot p { margin: 0; font-size: var(--s1); font-weight: 600; max-width: 28ch; line-height: 1.25; }
+  .foot ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .foot a { color: var(--paper); }
+</style>

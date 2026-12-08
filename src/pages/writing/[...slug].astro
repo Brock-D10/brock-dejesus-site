@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { getPosts, formatDate } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<Base title={post.data.title} description={post.data.summary}>
+  <article class="wrap post">
+    <a class="back" href="/writing/">All writing</a>
+    <header>
+      <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+      <h1>{post.data.title}</h1>
+      <p class="sum">{post.data.summary}</p>
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+
+<style>
+  .post { max-width: 46rem; padding-top: clamp(2rem, 5vw, 3.5rem); }
+  .back { font-size: var(--s-1); }
+  header { margin: 1.5rem 0 2.5rem; padding-bottom: 1.75rem; border-bottom: 2px solid var(--ink); }
+  time { color: var(--rough); font-size: var(--s-1); }
+  h1 { font-size: clamp(2.2rem, 5.5vw, var(--s4)); font-weight: 780; font-stretch: 85%; letter-spacing: -0.03em; color: var(--fairway); margin-top: .4rem; }
+  .sum { font-size: var(--s1); color: var(--rough); margin: .9rem 0 0; line-height: 1.4; }
+
+  .prose { font-family: var(--serif); font-size: 1.1875rem; line-height: 1.7; max-width: var(--measure); }
+  .prose :global(h2) { font-family: var(--display); font-size: var(--s2); font-weight: 700; letter-spacing: -0.015em; margin: 2.5rem 0 .75rem; }
+  .prose :global(h3) { font-family: var(--display); font-size: var(--s1); font-weight: 680; margin: 2rem 0 .5rem; }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 1.15rem; }
+  .prose :global(li) { margin-bottom: .35rem; }
+  .prose :global(code) { font-size: .88em; background: var(--paper); border: 1px solid var(--contour); padding: .05em .35em; border-radius: 4px; }
+  .prose :global(pre) { font-size: .9rem; line-height: 1.55; padding: 1rem 1.25rem; border-radius: 8px; overflow-x: auto; }
+  .prose :global(pre code) { background: none; border: 0; padding: 0; }
+  .prose :global(blockquote) { margin: 1.5rem 0; padding-left: 1.25rem; border-left: 3px solid var(--flag); color: var(--rough); }
+  .prose :global(img) { max-width: 100%; height: auto; border-radius: 6px; }
+</style>

@@ -1,0 +1,79 @@
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/source-serif-4';
+@import '@fontsource-variable/source-serif-4/wght-italic.css';
+
+:root {
+  /* Palette: a putting green read on a topo map */
+  --mist: #e9eeea;      /* page background */
+  --paper: #f6f8f6;     /* raised surfaces */
+  --ink: #18241e;       /* text */
+  --fairway: #1f4d3a;   /* primary green */
+  --rough: #5d7266;     /* secondary text */
+  --contour: #b9c7be;   /* lines, borders */
+  --flag: #d9a62e;      /* the pin flag: used sparingly */
+
+  --display: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Source Serif 4 Variable', Georgia, serif;
+
+  /* Type scale (perfect fourth) */
+  --s-1: 0.8125rem;
+  --s0: 1rem;
+  --s1: 1.333rem;
+  --s2: 1.777rem;
+  --s3: 2.369rem;
+  --s4: 3.157rem;
+
+  --measure: 66ch;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --max: 72rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-optical-sizing: auto;
+}
+
+a { color: var(--fairway); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 2px solid var(--flag);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+.skip {
+  position: absolute; left: -999px; top: 0;
+  background: var(--ink); color: var(--paper); padding: .5rem 1rem;
+}
+.skip:focus { left: 1rem; top: 1rem; z-index: 10; }
+
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; }
+
+.btn {
+  display: inline-block;
+  font: 600 var(--s0)/1 var(--display);
+  padding: .85rem 1.25rem;
+  border-radius: 999px;
+  text-decoration: none;
+  border: 1.5px solid var(--fairway);
+}
+.btn-solid { background: var(--fairway); color: var(--paper); }
+.btn-solid:hover { background: var(--ink); border-color: var(--ink); }
+.btn-line { color: var(--fairway); }
+.btn-line:hover { background: var(--paper); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

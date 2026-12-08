@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+import Green from '../components/Green.astro';
+import { getCollection } from 'astro:content';
+import { getPosts, formatDate } from '../lib/posts';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const posts = (await getPosts()).slice(0, 3);
+---
+<Base>
+  <section class="hero wrap">
+    <div class="intro">
+      <h1>Brock<br />DeJesus</h1>
+      <p class="lede">
+        Cybersecurity senior at Penn State Berks, graduating May 2027.
+        I'm looking for a co-op or internship where I can defend real systems.
+      </p>
+      <dl class="facts">
+        <div><dt>Red vs. Blue</dt><dd>1st in service uptime</dd></div>
+        <div><dt>GPA</dt><dd>3.96</dd></div>
+        <div><dt>Men's golf</dt><dd>Team captain</dd></div>
+      </dl>
+      <p class="actions">
+        <a class="btn btn-solid" href="/resume.pdf">Download resume</a>
+        <a class="btn btn-line" href="/writing/">Read my write-ups</a>
+      </p>
+    </div>
+    <div class="art"><Green /></div>
+  </section>
+
+  <section id="work" class="wrap block" aria-labelledby="work-h">
+    <h2 id="work-h">Projects</h2>
+    <ul class="rows">
+      {projects.map((p) => (
+        <li class="row">
+          <div class="row-main">
+            <h3>{p.data.link ? <a href={p.data.link}>{p.data.title}</a> : p.data.title}</h3>
+            <p>{p.data.summary}</p>
+            {p.data.result && <p class="result">{p.data.result}</p>}
+          </div>
+          <div class="row-side">
+            <p class="when">{p.data.when}</p>
+            <ul class="tools">{p.data.tools.map((t) => <li>{t}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap block" aria-labelledby="writing-h">
+    <div class="head-line">
+      <h2 id="writing-h">Writing</h2>
+      <a href="/writing/">All posts</a>
+    </div>
+    {posts.length === 0 ? (
+      <p class="empty">First write-up coming soon: my Red vs. Blue competition recap.</p>
+    ) : (
+      <ul class="posts">
+        {posts.map((post) => (
+          <li>
+            <a href={`/writing/${post.id}/`}>
+              <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+              <span class="pt">{post.data.title}{post.data.draft && <em class="draft"> (draft)</em>}</span>
+              <span class="ps">{post.data.summary}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: 2rem;
+    padding-block: clamp(2.5rem, 7vw, 5.5rem) 2rem;
+  }
+  h1 {
+    font-size: clamp(3.4rem, 9.5vw, 7.25rem);
+    font-weight: 800;
+    font-stretch: 75%;
+    letter-spacing: -0.035em;
+    line-height: .88;
+    color: var(--fairway);
+    font-variation-settings: 'opsz' 96;
+  }
+  .lede { font-size: var(--s1); line-height: 1.4; max-width: 30ch; margin: 1.5rem 0 1.75rem; }
+  .facts { display: flex; flex-wrap: wrap; gap: 0; margin: 0 0 2rem; }
+  .facts div { padding: .1rem 1.25rem; border-left: 1px solid var(--contour); }
+  .facts div:first-child { padding-left: 0; border-left: 0; }
+  .facts dt { font-size: var(--s-1); color: var(--rough); }
+  .facts dd { margin: 0; font-weight: 650; }
+  .actions { display: flex; gap: .75rem; flex-wrap: wrap; margin: 0; }
+  .art { margin-right: calc(var(--gutter) * -0.5); }
+
+  .block { margin-top: clamp(3.5rem, 8vw, 6rem); }
+  h2 { font-size: var(--s3); font-weight: 750; letter-spacing: -0.02em; color: var(--ink); }
+  .head-line { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+
+  .rows { list-style: none; margin: 1.5rem 0 0; padding: 0; border-top: 2px solid var(--ink); }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    gap: 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--contour);
+  }
+  .row h3 { font-size: var(--s1); font-weight: 680; letter-spacing: -0.01em; }
+  .row-main p { margin: .4rem 0 0; max-width: 60ch; color: var(--ink); }
+  .row-main .result { color: var(--fairway); font-weight: 600; }
+  .when { margin: 0 0 .5rem; color: var(--rough); font-size: var(--s-1); }
+  .tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+  .tools li { font-size: var(--s-1); padding: .15rem .6rem; border: 1px solid var(--contour); border-radius: 999px; background: var(--paper); }
+
+  .posts { list-style: none; margin: 1.5rem 0 0; padding: 0; border-top: 2px solid var(--ink); }
+  .posts a { display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 2rem; padding: 1.25rem 0; border-bottom: 1px solid var(--contour); text-decoration: none; color: var(--ink); }
+  .posts time { grid-row: span 2; color: var(--rough); font-size: var(--s-1); padding-top: .3rem; }
+  .pt { font-size: var(--s1); font-weight: 650; line-height: 1.25; }
+  .posts a:hover .pt { color: var(--fairway); text-decoration: underline; text-underline-offset: .18em; }
+  .ps { color: var(--rough); margin-top: .25rem; }
+  .draft { font-style: normal; color: var(--flag); font-weight: 600; font-size: var(--s-1); }
+  .empty { color: var(--rough); margin-top: 1rem; }
+
+  @media (max-width: 52rem) {
+    .hero { grid-template-columns: 1fr; }
+    .art { order: -1; max-width: 26rem; margin: 0 auto -1rem; }
+    .row { grid-template-columns: 1fr; gap: .75rem; }
+    .posts a { grid-template-columns: 1fr; }
+    .posts time { grid-row: auto; }
+    .facts { display: grid; grid-template-columns: auto auto; justify-content: start; gap: .9rem 2rem; }
+    .facts div { border-left: 0; padding: 0; }
+  }
+</style>
