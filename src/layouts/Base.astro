@@ -47,6 +47,7 @@ const nav = [
               </li>
             ))}
             <li><a href="https://github.com/Brock-D10">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/brock-dejesus-60049439a/">LinkedIn</a></li>
             <li><a href="mailto:dejesusbrock4@gmail.com">Email</a></li>
           </ul>
         </nav>
@@ -75,7 +76,8 @@ const nav = [
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; flex-wrap: wrap; }
   .mark { display: inline-flex; align-items: center; gap: .55rem; color: var(--ink); text-decoration: none; font-weight: 700; letter-spacing: -0.01em; }
   .mark svg { color: var(--fairway); }
-  nav ul { display: flex; gap: clamp(.9rem, 3vw, 1.75rem); list-style: none; margin: 0; padding: 0; }
+  nav ul { display: flex; flex-wrap: wrap; gap: .35rem clamp(.9rem, 3vw, 1.75rem); list-style: none; margin: 0; padding: 0; }
+  @media (max-width: 30rem) { .bar { padding-block: .6rem; } nav ul { gap: .35rem 1rem; } }
   nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
   nav a:hover, nav a[aria-current='page'] { color: var(--fairway); text-decoration: underline; }
 
