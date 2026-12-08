@@ -7,7 +7,9 @@ const posts = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
+    // Used for sorting. If `period` is set, it is shown instead of the exact date.
     date: z.coerce.date(),
+    period: z.string().optional(),
     tags: z.array(z.string()).default([]),
     // Drafts are hidden on the live site. Flip to false when a post is ready.
     draft: z.boolean().default(false),

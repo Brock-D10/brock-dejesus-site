@@ -1,7 +1,8 @@
 ---
 title: "Red vs. Blue: How We Finished First in Service Uptime"
 summary: Eight hours defending Windows against Penn State's red team. My team placed 1st in service uptime and 3rd overall out of seven blue teams.
-date: 2026-12-08
+date: 2026-10-01
+period: Fall 2026
 tags: [Blue Team, Windows, Active Directory, Competition]
 draft: false
 ---

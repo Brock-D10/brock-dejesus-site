@@ -1,7 +1,8 @@
 ---
 title: "Ranking the Risks at a Nuclear Plant with RAMCAP"
 summary: A team risk assessment of the Limerick Generating Station, using the RAMCAP framework to score four threats and decide which to accept, mitigate, or transfer.
-date: 2026-12-08
+date: 2026-05-01
+period: Spring 2026
 tags: [Risk Assessment, Critical Infrastructure, RAMCAP]
 draft: false
 ---

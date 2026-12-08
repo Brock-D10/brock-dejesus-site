@@ -11,3 +11,6 @@ export async function getPosts() {
 
 export const formatDate = (d: Date) =>
   d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+// What to show for a post's date: the period label (e.g. "Fall 2026") if set, else the exact date.
+export const postWhen = (data: { date: Date; period?: string }) => data.period ?? formatDate(data.date);

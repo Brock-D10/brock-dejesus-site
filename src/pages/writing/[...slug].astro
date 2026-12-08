@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { render } from 'astro:content';
-import { getPosts, formatDate } from '../../lib/posts';
+import { getPosts, postWhen } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -14,7 +14,7 @@ const { Content } = await render(post);
   <article class="wrap post">
     <a class="back" href="/writing/">All writing</a>
     <header>
-      <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+      <time datetime={post.data.date.toISOString()}>{postWhen(post.data)}</time>
       <h1>{post.data.title}</h1>
       <p class="sum">{post.data.summary}</p>
     </header>
